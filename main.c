@@ -1,13 +1,28 @@
+
 #include <stdio.h>
 
-#define NUM 10
+#define SIZE 10
 
 int main(void)
 {
-    int i;
-    int data[NUM];
-    /* TODO: 10個の整数をカンマ区切りで読み込む */
+    int numbers[SIZE];
+    int position;
 
-    /* TODO: 最後に入力された要素を表示する */
+    for (position = 0; position < SIZE; position++)
+    {
+        if (position == 0)
+        {
+            if (scanf("%d", &numbers[position]) != 1)
+                return 0;
+        }
+        else
+        {
+            if (scanf(" ,%d", &numbers[position]) != 1)
+                return 0;
+        }
+    }
+
+    printf("%d\n", numbers[SIZE - 1]);
+
     return 0;
 }
